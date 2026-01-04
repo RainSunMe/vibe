@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>提肛训练计时器</title>
+    <meta name="description" content="提肛/盆底肌训练节奏计时器：动画提示收缩/放松，支持设置次数与时长。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-label="提肛训练计时器">
+      <header class="header">
+        <div>
+          <h1>提肛训练计时器</h1>
+          <p class="sub">跟随动画节奏：收缩 → 放松，自动计数</p>
+        </div>
+        <div class="badge" title="离线可用：纯前端">Offline</div>
+      </header>
+
+      <section class="grid">
+        <section class="card" aria-label="训练面板">
+          <div class="stage" role="group" aria-label="动画与进度">
+            <div class="ring" aria-hidden="true">
+              <svg viewBox="0 0 120 120" width="120" height="120">
+                <circle class="ring-bg" cx="60" cy="60" r="52" />
+                <circle class="ring-fg" cx="60" cy="60" r="52" />
+              </svg>
+              <div class="pulse" aria-hidden="true"></div>
+            </div>
+
+            <div class="stage-text">
+              <div class="phase" id="phaseText">就绪</div>
+              <div class="count" id="countText">—</div>
+              <div class="timer" id="timerText">00:00</div>
+            </div>
+          </div>
+
+          <div class="controls" role="group" aria-label="控制按钮">
+            <button class="btn primary" id="startPauseBtn" type="button">开始</button>
+            <button class="btn" id="resetBtn" type="button">重置</button>
+          </div>
+
+          <div class="tips" role="note">
+            <p>
+              提示：只需“像憋尿一样轻轻上提”，不要憋气、不要用力夹臀或收腹。
+              若出现疼痛/不适，请停止并咨询医生。
+            </p>
+          </div>
+        </section>
+
+        <section class="card" aria-label="训练设置">
+          <h2>设置</h2>
+
+          <form class="form" id="settingsForm">
+            <div class="row">
+              <label>
+                <span>每组次数</span>
+                <input id="repsInput" type="number" min="1" max="60" step="1" value="10" />
+              </label>
+              <label>
+                <span>组数</span>
+                <input id="setsInput" type="number" min="1" max="10" step="1" value="1" />
+              </label>
+            </div>
+
+            <div class="row">
+              <label>
+                <span>收缩时长（秒）</span>
+                <input id="holdInput" type="number" min="1" max="20" step="1" value="3" />
+              </label>
+              <label>
+                <span>放松时长（秒）</span>
+                <input id="relaxInput" type="number" min="1" max="20" step="1" value="3" />
+              </label>
+            </div>
+
+            <label>
+              <span>组间休息（秒）</span>
+              <input id="restInput" type="number" min="0" max="120" step="1" value="20" />
+            </label>
+
+            <div class="row">
+              <label class="toggle">
+                <input id="countdownToggle" type="checkbox" checked />
+                <span>开始前 3 秒倒计时</span>
+              </label>
+              <label class="toggle">
+                <input id="soundToggle" type="checkbox" />
+                <span>声音提示（短“滴”）</span>
+              </label>
+            </div>
+
+            <div class="summary" id="summaryText">预计时长：—</div>
+          </form>
+        </section>
+      </section>
+
+      <footer class="footer">
+        <span>小提示：先从轻量开始（例如 10 次 × 1 组，3 秒收缩/3 秒放松）。</span>
+      </footer>
+    </main>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>

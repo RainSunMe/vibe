@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>项目导航</title>
+    <meta name="description" content="根目录项目入口导航页" />
+    <style>
+      :root {
+        --bg: #0b1220;
+        --card: rgba(255, 255, 255, 0.08);
+        --card2: rgba(255, 255, 255, 0.06);
+        --text: rgba(255, 255, 255, 0.92);
+        --muted: rgba(255, 255, 255, 0.70);
+        --border: rgba(255, 255, 255, 0.12);
+        --primary: #7c5cff;
+        --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+        --radius: 18px;
+      }
+
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        position: relative;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background:
+          radial-gradient(1100px 700px at 15% 20%, rgba(124, 92, 255, 0.28), transparent 55%),
+          radial-gradient(900px 650px at 85% 0%, rgba(34, 197, 94, 0.18), transparent 50%),
+          radial-gradient(900px 650px at 70% 85%, rgba(245, 158, 11, 0.14), transparent 52%),
+          var(--bg);
+      }
+
+      main {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 28px 18px;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      h1 { margin: 0; font-size: 24px; }
+      p.sub { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+
+      .badge {
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.05);
+        padding: 8px 10px;
+        border-radius: 999px;
+        color: var(--muted);
+        font-weight: 700;
+        font-size: 12px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      @media (max-width: 720px) {
+        .grid { grid-template-columns: 1fr; }
+      }
+
+      .card {
+        border: 1px solid var(--border);
+        background: linear-gradient(180deg, var(--card), var(--card2));
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 16px;
+      }
+
+      .card h2 {
+        margin: 0;
+        font-size: 16px;
+        letter-spacing: 0.2px;
+      }
+
+      .card p {
+        margin: 10px 0 14px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      a.btn {
+        display: inline-block;
+        text-decoration: none;
+        border: 1px solid rgba(124, 92, 255, 0.55);
+        background: rgba(124, 92, 255, 0.22);
+        color: var(--text);
+        padding: 10px 12px;
+        border-radius: 12px;
+        font-weight: 800;
+      }
+
+      a.btn.secondary {
+        border-color: var(--border);
+        background: rgba(255, 255, 255, 0.06);
+        font-weight: 700;
+        margin-left: 10px;
+      }
+
+      footer {
+        margin-top: 16px;
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>项目导航</h1>
+          <p class="sub">根目录入口页：点击进入各子目录项目</p>
+        </div>
+        <div class="badge">/Users/yingbo/Documents/code</div>
+      </header>
+
+      <section class="grid" aria-label="项目列表">
+        <article class="card">
+          <h2>提肛训练计时器</h2>
+          <p>离线可用：收缩/放松动画节奏提示，支持次数/组数/时长设置。</p>
+          <a class="btn" href="./kegel-coach/">打开</a>
+          <a class="btn secondary" href="./kegel-coach/README.md">说明</a>
+        </article>
+
+        <article class="card">
+          <h2>排班日历</h2>
+          <p>6 天一循环：白班×2 → 夜班×2 → 休息×2；支持按月查看与点选日期详情（2026-01-01 为夜班第 2 天）。</p>
+          <a class="btn" href="./shift-calendar/">打开</a>
+          <a class="btn secondary" href="./shift-calendar/README.md">说明</a>
+        </article>
+      </section>
+
+      <footer>
+        想把更多目录加进来，告诉我目录名和简介即可。
+      </footer>
+    </main>
+  </body>
+</html>

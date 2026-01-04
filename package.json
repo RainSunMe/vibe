@@ -1,0 +1,20 @@
+{
+  "name": "cos-upload-tool",
+  "version": "1.0.0",
+  "description": "Upload folders to Tencent Cloud COS",
+  "main": "upload-cos.js",
+  "scripts": {
+    "upload": "node upload-cos.js"
+  },
+  "keywords": [
+    "cos",
+    "upload",
+    "tencent"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cos-nodejs-sdk-v5": "^2.12.5",
+    "glob": "^10.3.10"
+  }
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>排班日历</title>
+    <meta name="description" content="六天一循环：两白班、两夜班、两休息；支持按月查看与选中日期详情。" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-label="排班日历">
+      <header class="header">
+        <div>
+          <h1>排班日历</h1>
+          <p class="sub">6 天一循环：白班×2 → 夜班×2 → 休息×2（2026-01-01 为夜班第 2 天）</p>
+        </div>
+        <div class="badge" title="离线可用：纯前端">Offline</div>
+      </header>
+
+      <section class="grid">
+        <section class="card" aria-label="日历">
+          <div class="toolbar" role="group" aria-label="月份切换">
+            <button class="icon-btn" id="prevMonthBtn" type="button" aria-label="上个月">◀</button>
+            <div class="month" id="monthTitle" aria-live="polite">—</div>
+            <button class="icon-btn" id="nextMonthBtn" type="button" aria-label="下个月">▶</button>
+            <button class="btn" id="todayBtn" type="button">今天</button>
+          </div>
+
+          <div class="weekdays" aria-hidden="true">
+            <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+          </div>
+
+          <div class="calendar" id="calendarGrid" role="grid" aria-label="月视图日历"></div>
+        </section>
+
+        <section class="card" aria-label="详情">
+          <div class="detail-head">
+            <div class="detail-title" id="detailTitle">今日</div>
+            <div class="detail-date" id="detailDate">—</div>
+          </div>
+
+          <div class="detail-main" id="detailShift">—</div>
+
+          <div class="detail-meta" id="detailMeta">—</div>
+        </section>
+      </section>
+
+      <footer class="footer">
+        <span>提示：左右滑动切换月份，点击日期查看详情。</span>
+      </footer>
+    </main>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
